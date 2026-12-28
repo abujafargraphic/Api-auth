@@ -1,8 +1,15 @@
 import { useContext } from "react";
 import { ApiAuthContext } from "../context/ApiAuthContext";
+import { useNavigate } from "react-router";
 
 function ApiDashboard() {
-  const { user } = useContext(ApiAuthContext);
+  const { user, logout } = useContext(ApiAuthContext);
+  const navigate = useNavigate();
+
+  function handleLogout() {
+  logout();
+  navigate("/api-login");
+}
 
   return (
     <div>
@@ -10,6 +17,12 @@ function ApiDashboard() {
       <p>Username: {user.username}</p>
       <p>Email: {user.email}</p>
       <img src={user.image} alt="User profile" />
+      <button onClick={() => navigate("/api-profile")}>
+  View API Profile
+</button>
+      <button onClick={handleLogout}>
+  Logout
+</button>
     </div>
   );
 }

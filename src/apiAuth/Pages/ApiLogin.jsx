@@ -29,11 +29,11 @@ function ApiLogin() {
       }
     );
 
-    if (!response.ok) {
-      throw new Error("Invalid username or password");
-    }
-
     const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(data.message || "Login failed");
+}
 
     login(data);
     navigate("/api-dashboard");

@@ -16,12 +16,12 @@ function Login() {
       alert("Please enter your email and password");
       return;
     }
-
-    login({
-      id: 5,
-      name: "John",
-      email,
-    });
+     login({
+  id: 5,
+  name: "John",
+  email,
+  role: "staff"
+});
 
     navigate("/dashboard");
   }

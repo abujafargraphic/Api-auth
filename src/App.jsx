@@ -4,11 +4,16 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
-
+import AdminDashboard from "./pages/AdminDashboard";
+import RoleRoute from "./components/RoleRoute";
+import StaffDashboard from "./pages/StaffDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import ApiLogin from "./apiAuth/Pages/ApiLogin";
+import ApiDashboard from "./apiAuth/Pages/ApiDAshboard";
+import ApiProtectedRoute from "./apiAuth/Components/ApiProtectedRoute";
 function App() {
   return (
+    <> 
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
 
@@ -33,10 +38,43 @@ function App() {
           </ProtectedRoute>
         }
       />
+       <Route
+  path="/admin"
+  element={
+    <RoleRoute allowedRole="admin">
+      <AdminDashboard />
+    </RoleRoute>
+  }
+/>
+
+<Route
+  path="/staff"
+  element={
+    <RoleRoute allowedRole="staff">
+      <StaffDashboard />
+    </RoleRoute>
+  }
+/>
+      <Route path="/api-login" element={<ApiLogin />} />
 
       <Route path="*" element={<h1>404 - Page Not Found</h1>} />
+ 
+   <Route
+  path="/api-dashboard"
+  element={
+    <ApiProtectedRoute>
+      <ApiDashboard />
+    </ApiProtectedRoute>
+  }
+/>
     </Routes>
+       
+
+    </>
+
   );
+
+
 }
 
 export default App;

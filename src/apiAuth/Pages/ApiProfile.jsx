@@ -1,9 +1,10 @@
 import { ApiAuthContext } from "../context/ApiAuthContext";
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect} from "react";
+import { apiFetch } from "../utils/apiFetch";
 
 function ApiProfile() {
 
-  const { user, refreshAccessToken} = useContext(ApiAuthContext);
+  const { user, refreshAccessToken, logout} = useContext(ApiAuthContext);
   console.log("Refresh function type:", typeof refreshAccessToken);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -11,20 +12,21 @@ const [error, setError] = useState("");
 
 useEffect(() => {
 
+
      async function getProfile() {
   try {
     setLoading(true);
     setError("");
 
-    const response = await fetch(
-      "https://dummyjson.com/auth/me",
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${user.accessToken}`,
-        },
-      }
-    );
+     const response = await apiFetch(
+  "https://dummyjson.com/auth/me",
+  user.accessToken,
+  refreshAccessToken,
+  logout,
+  {
+    method: "GET",
+  }
+);
 
     if (!response.ok) {
       throw new Error("Failed to fetch profile");
@@ -43,7 +45,7 @@ useEffect(() => {
 getProfile();
 
 
-}, [user.accessToken]);
+}, [user.accessToken, refreshAccessToken]);
 
  return (
   <div>

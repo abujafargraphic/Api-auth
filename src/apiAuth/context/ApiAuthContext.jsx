@@ -29,10 +29,16 @@ function logout() {
 
   const data = await response.json();
 
-  if (!response.ok) {
-    throw new Error(data.message || "Token refresh failed");
-  }
+ if (!response.ok) {
+  const error = new Error(
+    data.message || "Token refresh failed"
+  );
 
+  error.status = response.status;
+
+  throw error;
+}
+  
   setUser((currentUser) => ({
     ...currentUser,
     ...data,
